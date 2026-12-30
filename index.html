@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07101f">
+<title>ARMISA PRIME | داشبورد</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#f5f2e9;font-family:Tahoma,Arial,sans-serif}
+button{font-family:inherit;cursor:pointer}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:17px 15px 95px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.logo{font-size:23px;font-weight:bold;color:#e8c477;letter-spacing:1px}
+.logo small{display:block;font-size:10px;color:#a8a8a8;margin-top:5px;letter-spacing:3px}
+.avatar{width:43px;height:43px;border:1px solid #d6ad5c;border-radius:50%;display:grid;place-items:center;color:#e9c779;font-size:22px}
+.tag{color:#d8b76c;font-size:11px;border:1px solid #69532b;border-radius:20px;padding:7px 12px}
+.welcome{margin:15px 0 20px}
+.welcome h2{font-size:19px;margin:0 0 8px}
+.muted{color:#9299a7;font-size:11px}
+.card{background:linear-gradient(140deg,#152238,#0b1424);border:1px solid #5c4927;border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:0 8px 24px #0005}
+.balance{background:linear-gradient(130deg,#26344b,#101b2c);position:relative;overflow:hidden}
+.balance:after{content:"♛";position:absolute;left:15px;top:15px;font-size:65px;color:#d9b86622}
+.gold{color:#e6c477}
+.amount{font-size:29px;font-weight:bold;margin:13px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{background:#101b2c;border:1px solid #29374a;border-radius:13px;padding:14px}
+.stat b{display:block;color:#e7c77f;font-size:17px;margin-top:9px}
+.section-title{font-size:15px;margin:23px 0 12px;color:#f0d18a}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.action{background:#101b2c;border:1px solid #3c382b;color:#eee;border-radius:13px;padding:13px 3px 11px;text-align:center;font-size:10px;min-height:75px}
+.action span{display:block;font-size:23px;margin-bottom:8px}
+.chart{width:100%;height:130px;margin-top:12px}
+.chart svg{width:100%;height:100%}
+.marketrow{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #263044;font-size:12px}
+.up{color:#54c99a}
+.down{color:#e47c7c}
+.btn{width:100%;padding:13px;background:linear-gradient(100deg,#b78c3e,#f0d48c);color:#101522;border:0;border-radius:11px;font-weight:bold;margin-top:12px}
+.secondary{background:#172438;color:#e8c77d;border:1px solid #69532b}
+.plan{padding:14px;background:#111e30;border:1px solid #504127;border-radius:12px;margin:10px 0}
+.plan b{color:#e8c77d}
+.page{display:none}
+.page.active{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b1422;border-top:1px solid #4b3b22;display:flex;justify-content:space-around;padding:12px 3px max(12px,env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#9da6b5;font-size:10px}
+nav button span{display:block;font-size:20px;margin-bottom:5px}
+nav button.selected{color:#e7c477}
+input{width:100%;padding:12px;background:#081323;border:1px solid #55462b;border-radius:9px;color:white;margin-top:8px}
+footer{text-align:center;color:#697487;font-size:10px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+ <div>
+  <div class="logo">♛ ARMISA PRIME</div>
+  <small style="color:#9099a8">GLOBAL DIGITAL MARKET</small>
+ </div>
+ <div class="avatar">A</div>
+</header>
+
+<div class="welcome">
+ <span class="tag">✦ حساب ویژه مدیریت</span>
+ <h2>خوش آمدید، آرین پارسایی هرندی</h2>
+ <div class="muted">به پنل اختصاصی آرمیسا خوش آمدید.</div>
+</div>
+
+<main>
+<section class="page active" id="home">
+ <div class="card balance">
+  <div class="muted">موجودی آزمایشی حساب</div>
+  <div class="amount">197.85 <span class="gold" style="font-size:13px">USD</span></div>
+  <div class="muted">ARMISA DEMO WALLET</div>
+  <div class="grid" style="margin-top:20px">
+   <div class="stat"><span class="muted">سود امروز</span><b>0.00 $</b></div>
+   <div class="stat"><span class="muted">وضعیت ربات</span><b>خاموش</b></div>
+  </div>
+ </div>
+
+ <div class="section-title">♛ خدمات اصلی</div>
+ <div class="actions">
+  <button class="action" onclick="showPage('market')"><span>📊</span>بازار</button>
+  <button class="action" onclick="showPage('wallet')"><span>💰</span>کیف پول</button>
+  <button class="action" onclick="showPage('mining')"><span>⚡</span>استخراج</button>
+  <button class="action" onclick="showPage('trade')"><span>📈</span>معاملات</button>
+  <button class="action" onclick="showPage('plans')"><span>👑</span>اشتراک‌ها</button>
+  <button class="action" onclick="showPage('history')"><span>📜</span>تاریخچه</button>
+  <button class="action" onclick="showPage('admin')"><span>🛡️</span>مدیریت</button>
+  <button class="action" onclick="showPage('profile')"><span>👤</span>پروفایل</button>
+ </div>
+
+ <div class="section-title">نمودار نمایشی بازار</div>
+ <div class="card">
+  <div style="display:flex;justify-content:space-between">
+   <b>GOLD / USD</b><span class="tag">DEMO</span>
+  </div>
+  <div class="chart">
+   <svg viewBox="0 0 320 120" preserveAspectRatio="none">
+    <defs>
+     <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#d8b467" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#d8b467" stop-opacity="0"/>
+     </linearGradient>
+    </defs>
+    <path d="M0 100 L25 82 L48 90 L72 58 L96 70 L120 42 L145 57 L170 31 L195 45 L220 20 L245 37 L270 14 L295 25 L320 5 L320 120 L0 120Z" fill="url(#area)"/>
+    <path d="M0 100 L25 82 L48 90 L72 58 L96 70 L120 42 L145 57 L170 31 L195 45 L220 20 L245 37 L270 14 L295 25 L320 5" fill="none" stroke="#e4bd6b" stroke-width="2.5"/>
+   </svg>
+  </div>
+  <div class="muted">نمودار گرافیکی نمونه است و قیمت زنده نیست.</div>
+ </div>
+</section>
+
+<section class="page" id="market">
+ <h3 class="section-title">بازار جهانی</h3>
+ <div class="card">
+  <div class="marketrow"><b>طلا GOLD</b><span class="gold">XAU / USD</span></div>
+  <div class="marketrow"><b>نقره SILVER</b><span class="gold">XAG / USD</span></div>
+  <div class="marketrow"><b>دلار USD</b><span class="gold">USD / MARKET</span></div>
+  <p class="muted">قیمت‌ها در این نسخه به صورت زنده دریافت نمی‌شوند.</p>
+ </div>
+</section>
+
+<section class="page" id="wallet">
+ <h3 class="section-title">کیف پول دیجیتال</h3>
+ <div class="card">
+  <div class="muted">موجودی نمایشی</div>
+  <div class="amount">197.85 USD</div>
+  <button class="btn" onclick="notice('اتصال به درگاه پرداخت در نسخه آزمایشی فعال نیست.')">افزایش موجودی</button>
+  <button class="btn secondary" onclick="notice('برداشت واقعی هنوز فعال نیست.')">درخواست برداشت</button>
+ </div>
+</section>
+
+<section class="page" id="mining">
+ <h3 class="section-title">استخراج ARMISA</h3>
+ <div class="card">
+  <div style="font-size:35px;text-align:center">⚡</div>
+  <h3 style="text-align:center">سیستم استخراج آزمایشی</h3>
+  <div class="muted" style="text-align:center">وضعیت: شبیه‌سازی</div>
+  <button class="btn" onclick="notice('استخراج واقعی فعال نیست؛ این فقط نسخه نمایشی است.')">شروع استخراج آزمایشی</button>
+ </div>
+</section>
+
+<section class="page" id="trade">
+ <h3 class="section-title">مرکز معاملات</h3>
+ <div class="card">
+  <div class="marketrow">جفت ارز <b>XAU / USD</b></div>
+  <div class="marketrow">نوع معامله <b>DEMO</b></div>
+  <button class="btn" onclick="notice('معامله واقعی انجام نشد. اتصال به کارگزاری لازم است.')">خرید آزمایشی</button>
+  <button class="btn secondary" onclick="notice('معامله واقعی انجام نشد.')">فروش آزمایشی</button>
+ </div>
+</section>
+
+<section class="page" id="plans">
+ <h3 class="section-title">اشتراک‌های ویژه ARMISA</h3>
+ <div class="plan"><b>STARTER</b><p class="muted">دسترسی پایه به داشبورد</p><button class="btn" onclick="notice('سامانه پرداخت هنوز فعال نیست.')">انتخاب اشتراک</button></div>
+ <div class="plan"><b>GOLD VIP</b><p class="muted">امکانات ویژه و گزارش‌های بازار</p><button class="btn" onclick="notice('سامانه پرداخت هنوز فعال نیست.')">انتخاب اشتراک</button></div>
+ <div class="plan"><b>PRIME ELITE</b><p class="muted">سطح ویژه کاربران حرفه‌ای</p><button class="btn" onclick="notice('سامانه پرداخت هنوز فعال نیست.')">انتخاب اشتراک</button></div>
+</section>
+
+<section class="page" id="history">
+ <h3 class="section-title">تاریخچه فعالیت</h3>
+ <div class="card">
+  <div class="marketrow">ورود به سیستم <span class="up">موفق</span></div>
+  <div class="marketrow">معاملات <span class="muted">بدون فعالیت</span></div>
+  <div class="marketrow">برداشت <span class="muted">بدون فعالیت</span></div>
+  <div class="marketrow">استخراج <span class="muted">غیرفعال</span></div>
+ </div>
+</section>
+
+<section class="page" id="admin">
+ <h3 class="section-title">🛡️ پنل مدیریت</h3>
+ <div class="card">
+  <div class="muted">مدیر اصلی سامانه</div>
+  <h3 class="gold">آرین پارسایی هرندی</h3>
+  <div class="marketrow">وضعیت سامانه <b class="up">نسخه آزمایشی</b></div>
+  <div class="marketrow">ربات معاملاتی <b>OFF</b></div>
+  <div class="marketrow">پرداخت بانکی <b>غیرفعال</b></div>
+  <p class="muted">این بخش در نسخه فعلی فقط نمایش اطلاعات است. مدیریت واقعی نیاز به سرور و احراز هویت امن دارد.</p>
+ </div>
+</section>
+
+<section class="page" id="profile">
+ <h3 class="section-title">پروفایل مدیریت</h3>
+ <div class="card">
+  <div class="avatar" style="margin:auto;width:65px;height:65px">A</div>
+  <h3 style="text-align:center">آرین پارسایی هرندی</h3>
+  <p class="muted" style="text-align:center">مدیر ARMISA PRIME</p>
+  <div class="marketrow">کد دعوت <b class="gold">HIVA123</b></div>
+  <div class="marketrow">سطح کاربری <b class="gold">VIP</b></div>
+ </div>
+</section>
+</main>
+
+<footer>ARMISA PRIME © 2026<br>GLOBAL DIGITAL PLATFORM</footer>
+</div>
+
+<nav>
+ <button class="selected" onclick="showPage('home',this)"><span>⌂</span>خانه</button>
+ <button onclick="showPage('market',this)"><span>▥</span>بازار</button>
+ <button onclick="showPage('wallet',this)"><span>◈</span>کیف پول</button>
+ <button onclick="showPage('plans',this)"><span>♛</span>اشتراک</button>
+ <button onclick="showPage('profile',this)"><span>♙</span>پروفایل</button>
+</nav>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id);
+ if(page)page.classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
+ if(btn)btn.classList.add('selected');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function notice(msg){alert(msg)}
+</script>
+</body>
+</html>
