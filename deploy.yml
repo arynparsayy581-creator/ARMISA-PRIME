@@ -38,3 +38,4 @@ jobs:
       - name: Deploy ARMISA PRIME
         id: deployment
         uses: actions/deploy-pages@v4
+# ARMISA PRIME deployment update
